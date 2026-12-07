@@ -1,0 +1,17 @@
+[
+  {
+    "text": "我先建一个文件。",
+    "tool_calls": [
+      { "name": "write_file", "arguments": { "path": "fixtures/demo/d.txt", "content": "written\n" } }
+    ]
+  },
+  {
+    "text": "写入没有获批准，那我改成只读看看现有的文件。",
+    "tool_calls": [
+      { "name": "read_file", "arguments": { "path": "fixtures/demo/a.txt" } }
+    ]
+  },
+  {
+    "text": "a.txt 里是 hello guocoding 和 42。写入被拒绝，我没有改动任何文件。"
+  }
+]

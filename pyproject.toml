@@ -1,0 +1,35 @@
+# 打包配置。
+#
+# 为什么一个学习项目也要有 pyproject：不打包的话，只有"站在仓库根目录、
+# 手动 python -m guocoding"这一种用法。`pip install -e .` 之后它变成一个
+# 普通命令 `guocoding`，才能放进 Makefile、pre-commit、CI——
+# 而"能融进项目流程"正是 M4/M5 的目标。
+#
+# 零依赖是硬约束（NFR-01）：dependencies 永远为空。
+# 构建期只用到 setuptools，它不会被装进运行环境。
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guocoding"
+description = "一个能读懂、能改、能恢复的本地 coding agent（学习项目，纯标准库）"
+readme = "README.md"
+# 实际跑在 3.10+ 的语法（`X | None`、`Path.is_relative_to`）。
+# 写 3.12 会把 3.10/3.11 的用户挡在门外，而代码本身没有用到更新的特性。
+requires-python = ">=3.10"
+dependencies = []
+dynamic = ["version"]
+
+[project.scripts]
+# 入口指向 main()，它的返回值会被当成进程退出码——正是我们精心维护的那张码表。
+guocoding = "guocoding.__main__:main"
+
+[tool.setuptools]
+packages = ["guocoding"]
+
+[tool.setuptools.dynamic]
+# 版本只有一份，写在包里的 __init__.py，打包时读它。
+# 两处各写一个版本号，迟早会出现"装的是 0.1.0，跑起来说是 0.0.9"。
+version = { attr = "guocoding.__version__" }

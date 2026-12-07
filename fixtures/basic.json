@@ -1,0 +1,11 @@
+[
+  {
+    "text": "我先读一下这个文件，别猜。",
+    "tool_calls": [
+      { "name": "read_file", "arguments": { "path": "fixtures/demo/a.txt" } }
+    ]
+  },
+  {
+    "text": "文件内容是：hello guocoding。共两行，第二行是一个数字 42。"
+  }
+]
